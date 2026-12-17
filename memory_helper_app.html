@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مفتاح الحفظ | رفيقك لطرق المذاكرة الذكية</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-light: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-hover: #0284c7;
+      --accent: #a78bfa;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --border: #273449;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 45%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px;
+      line-height: 1.7;
+    }
+
+    .app-container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(167, 139, 250, 0.12));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 24px;
+      text-align: center;
+      margin-bottom: 24px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      color: #fff;
+      letter-spacing: -0.3px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.02rem;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Input Box */
+    .input-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .input-card label {
+      display: block;
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .input-row input {
+      flex: 1;
+      min-width: 240px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #0b1120;
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input-row input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
+
+    .btn-primary {
+      padding: 14px 26px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+      color: #0b1120;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .chips-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 14px;
+      margin-bottom: 8px;
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      background: var(--surface-light);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Notice Banner */
+    .note-banner {
+      background: rgba(251, 191, 36, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      color: #fde68a;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.92rem;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Results */
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .results-header h2 {
+      font-size: 1.3rem;
+      color: var(--primary);
+    }
+
+    .results-count {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--success);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .methods-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .method-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: transform 0.2s, border-color 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .method-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .method-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 5px;
+      height: 100%;
+      background: var(--primary);
+    }
+
+    .method-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .method-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .method-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .method-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .method-tag {
+      background: rgba(167, 139, 250, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(167, 139, 250, 0.3);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+
+    .method-desc {
+      color: var(--text);
+      font-size: 0.98rem;
+      margin-bottom: 12px;
+    }
+
+    .method-steps {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+
+    .method-steps strong {
+      display: block;
+      color: var(--success);
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .method-steps ol {
+      padding-right: 18px;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .method-steps li {
+      margin-bottom: 4px;
+    }
+
+    .card-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 12px;
+    }
+
+    .btn-done {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+
+    .btn-done:hover {
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .btn-done.completed {
+      background: rgba(52, 211, 153, 0.15);
+      border-color: var(--success);
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.5rem; }
+      .input-row { flex-direction: column; }
+      .btn-primary { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header class="hero">
+      <div class="hero-badge">داعم لصعوبات التعلم والمذاكرة الذكية</div>
+      <h1>مفتاح الحفظ</h1>
+      <p>اكتب اسم الدرس أو السؤال اللي بيقف قدامك، والتطبيق هيديك <strong>5 طرق عملية وبسيطة</strong> تحفظه بيها بنفسك من غير ما يشرحه لك — لأنك أنت البطل اللي بيذاكر!</p>
+    </header>
+
+    <section class="input-card">
+      <label for="userQuery">اكتب سؤالك أو نوع الدرس (مثلاً: إزاي أحفظ درس تاريخ؟)</label>
+      <div class="input-row">
+        <input
+          type="text"
+          id="userQuery"
+          placeholder="مثال: إزاي أحفظ بسهولة كلمات الإنجليزي أو قوانين الرياضيات..."
+          autocomplete="off"
+        />
+        <button class="btn-primary" onclick="generateMethods()">اعرض لي 5 طرق</button>
+      </div>
+      <div class="chips-label">أو اختار مثال سريع:</div>
+      <div class="chips">
+        <button class="chip" onclick="useQuick('إزاي أحفظ بسهولة')">إزاي أحفظ بسهولة</button>
+        <button class="chip" onclick="useQuick('إزاي أحفظ درس تاريخ أو جغرافيا')">تاريخ وجغرافيا</button>
+        <button class="chip" onclick="useQuick('إزاي أحفظ كلمات إنجليزي بسرعة')">كلمات إنجليزي</button>
+        <button class="chip" onclick="useQuick('إزاي أحفظ قوانين الرياضيات والعلوم')">قوانين رياضيات وعلوم</button>
+        <button class="chip" onclick="useQuick('إزاي أحفظ نصوص أو تعبير عربي')">نصوص عربي</button>
+      </div>
+    </section>
+
+    <div class="note-banner">
+      <span>💡</span>
+      <span><strong>فكرة التطبيق:</strong> مش هنشرحلك الدرس هنا؛ هدفنا نديك <strong>خريطة الحفظ</strong> (5 أدوات بسيطة) تطبقها أنت على كتابك أو كراستك فتثبت المعلومة في دماغك بسرعة.</span>
+    </div>
+
+    <section id="resultsSection">
+      <div class="results-header">
+        <h2 id="resultsTitle">5 طرق للحفظ السهل</h2>
+        <span class="results-count" id="doneCounter">تم تجربة 0 من 5</span>
+      </div>
+      <div class="methods-grid" id="methodsGrid"></div>
+    </section>
+
+    <footer>
+      واجهة تطبيق تجريبية (index.html) • تعمل مباشرة على المتصفح بدون إنترنت
+    </footer>
+  </div>
+
+  <script>
+    const methodBanks = {
+      general: [
+        {
+          title: "طريقة التقطيع الصغير (Chunking)",
+          tag: "تقليل التشتت",
+          desc: "بدل ما تحفظ الصفحة كلها مرة واحدة، قسّم الدرس لأجزاء صغيرة جداً كل جزء فيه معلومة أو اتنين بس.",
+          steps: [
+            "اقرأ الفقرة وحط خط تحت 3 كلمات مفتاحية فقط.",
+            "احفظ أول جزء وغطّه بإيدك، وحاول تقوله بصوتك.",
+            "لما تتقنه، انقل على الجزء اللي بعده واربطهم ببعض."
+          ]
+        },
+        {
+          title: "اشرحه كأنك المدرس (Feynman)",
+          tag: "فهم وتثبيت",
+          desc: "تخيل إن قدامك طفل صغير أو لعبة وبتفهمه الفكرة اللي قرأتها في الدرس بأبسط كلام عامي.",
+          steps: [
+            "اقفل الكتاب بعد ما تقرأ المعلومة.",
+            "قولها بصوت عالي وكأنك بتشرحها لصاحبك.",
+            "الحتة اللي تقف عندها أو تتلخبط فيها، افتح الكتاب وبص عليها بس."
+          ]
+        },
+        {
+          title: "الرسم والكروت الملونة (Flashcards)",
+          tag: "للمذاكرة البصرية",
+          desc: "حوّل الكلام المكتوب لصورة بسيطة أو كارت صغير يخلي عينك تفتكره بسهولة.",
+          steps: [
+            "اكتب السؤال أو العنوان على وش الورقة.",
+            "اكتب الكلمة الأساسية أو الإجابة المختصرة على ضهر الورقة.",
+            "لوّن كل نوع معلومة بلون مختلف (مثلاً: أخضر للتعريف، أصفر للتاريخ)."
+          ]
+        },
+        {
+          title: "قصة أو جملة مضحكة (Mnemonics)",
+          tag: "ذاكرة سريعة",
+          desc: "لو عندك قائمة كلمات أو خطوات لازم تحفظها، اجمع أول حرف من كل كلمة واعمل بيهم جملة غريبة أو مضحكة.",
+          steps: [
+            "خد أول حرف أو كلمة مهمة من كل نقطة.",
+            "ركبهم في جملة سهلة النطق أو قريبة من لهجتك.",
+            "كرر الجملة مرتين تلاتة وهتلاقي النقط كلها بتطلع لوحدها."
+          ]
+        },
+        {
+          title: "نظام 10 دقائق + مراجعة سريعة",
+          tag: "منع النسيان",
+          desc: "المخ بيحفظ أحسن في الفترات القصيرة المتكررة مش القعدة الطويلة اللي بتتعب التركيز.",
+          steps: [
+            "اضبط تايمر 10 دقائق للمذاكرة المركزة بس.",
+            "خد راحة 3 دقائق تتحرك فيها أو تشرب مية.",
+            "بعد الراحة، اكتب اللي فاكره في ورقة فاضية قبل ما تكمل."
+          ]
+        }
+      ],
+      history: [
+        {
+          title: "الخط الزمني البسيط (Timeline)",
+          tag: "ترتيب الأحداث",
+          desc: "التاريخ بيثبت لما تشوف الأحداث ورا بعض زي شريط فيلم مش سطور مكدسة.",
+          steps: [
+            "ارسم خط طويل في نص الكراسة.",
+            "حط عليه التواريخ بالترتيب وتحت كل تاريخ كلمتين بس للحدث.",
+            "بص على الخط 3 مرات وحاول ترسمه من دماغك."
+          ]
+        },
+        {
+          title: "حوّل الدرس لقصة فيلم",
+          tag: "خيال وربط",
+          desc: "تخيل الشخصيات والمكان كأنه مشهد في مسلسل أو لعبة بتلعبها.",
+          steps: [
+            "حدد مين البطل (الشخصية) وفين المكان وإيه المشكلة.",
+            "اسأل نفسك: ليه عمل كده؟ وإيه اللي حصل في الآخر؟",
+            "احكي القصة لنفسك بالعامية في دقيقة واحدة."
+          ]
+        },
+        {
+          title: "الألوان للأسماء والتواريخ",
+          tag: "تمييز بصري",
+          desc: "فصل المعلومات بالألوان بيمنع اللخبطة بين الملوك أو الدول أو السنين.",
+          steps: [
+            "لوّن أسماء الأشخاص بلون واحد (مثلاً أزرق).",
+            "لوّن التواريخ والأرقام بلون تاني (مثلاً برتقالي).",
+            "لوّن النتائج والأسباب بلون تالت (مثلاً أخضر)."
+          ]
+        },
+        {
+          title: "خريطة الكلمة الواحدة",
+          tag: "تبسيط الدسم",
+          desc: "اختصر كل فقرة طويلة في عنوان واحد وكلمة مفتاحية تفتحلك الباقي.",
+          steps: [
+            "حط اسم الدرس في دايرة في نص الصفحة.",
+            "طلع منها أسهم للعناوين الرئيسية.",
+            "تحت كل سهم اكتب كلمة أو كلمتين تذكرك بالموضوع."
+          ]
+        },
+        {
+          title: "أسئلة (مين / إمتى / فين / ليه)",
+          tag: "اختبار ذاتي",
+          desc: "بدل ما تقرأ الصفحة تاني، اسأل نفسك 4 أسئلة ثابتة على كل حدث.",
+          steps: [
+            "اكتب على جنب: مين؟ إمتى؟ فين؟ ليه؟",
+            "جاوب على كل واحدة من غير ما تبص في الكتاب.",
+            "أي سؤال تنساه هو بس اللي محتاج تعيد قراءته."
+          ]
+        }
+      ],
+      english: [
+        {
+          title: "اربط الكلمة بصورة أو موقف",
+          tag: "ربط ذهني",
+          desc: "المخ بيحفظ الصور أسرع بكتير من الحروف المجردة.",
+          steps: [
+            "اقرأ الكلمة الإنجليزي ومعناها.",
+            "ارسم جنبها رسمة بسيطة جداً (حتى لو شخبطة تفكرك بيها).",
+            "كل ما تشوف الكلمة افتكر الرسمة."
+          ]
+        },
+        {
+          title: "قولها في جملة مصرية نص إنجليزي",
+          tag: "استخدام عملي",
+          desc: "لما تحط الكلمة الجديدة في جملة من حياتك اليومية بتثبت من غير مجهود.",
+          steps: [
+            "اختار كلمة جديدة عايز تحفظها.",
+            "دخلها في جملة من كلامك اليومي (زي: أنا رايح ألعب... أو عايز...).",
+            "كررها 3 مرات بصوت واضح."
+          ]
+        },
+        {
+          title: "طريقة الكلمات المتشابهة (التقطيع الصوتي)",
+          tag: "تسهيل النطق",
+          desc: "قسّم الكلمة الطويلة لمقاطع صغيرة شبه كلمات عربية أو إنجليزية تعرفها.",
+          steps: [
+            "اقسم الكلمة لمقطعين أو تلاتة بالشرطة (-).",
+            "اقرأ كل مقطع لوحده بصوت عالي.",
+            "ادمجهم مع بعض واكتب الكلمة مرتين وأنت بتنطقها."
+          ]
+        },
+        {
+          title: "نظام الـ 5 كلمات فقط",
+          tag: "عدم الإرهاق",
+          desc: "حفظ 5 كلمات بس وتثبيتهم أحسن من حفظ 30 كلمة ونسيانهم تاني يوم.",
+          steps: [
+            "اختار 5 كلمات بس من الدرس.",
+            "احفظهم في 5 دقائق باستخدام الكروت أو الصوت.",
+            "تاني يوم راجعهم في دقيقتين قبل ما تاخد 5 جداد."
+          ]
+        },
+        {
+          title: "اكتب وغطّي (Look, Cover, Write)",
+          tag: "تثبيت الإملاء",
+          desc: "أقوى طريقة لحفظ حروف الكلمة (السبيلينج) من غير غلطات.",
+          steps: [
+            "بص على الكلمة كويس ولاحظ الحروف الصعبة.",
+            "غطّيها بإيدك واكتبها من دماغك.",
+            "افتح وقارن؛ لو فيه حرف غلط اكتب الكلمة كلها مرة تانية صح."
+          ]
+        }
+      ],
+      math: [
+        {
+          title: "اكتب القانون في ورقة (برشامة المذاكرة)",
+          tag: "تجميع ذكي",
+          desc: "لما تجمع قوانين الدرس كلها في نص ورقة واحدة، مخك بيرتاح ويعرف إنهم قليلين.",
+          steps: [
+            "هات ورقة فاضية واقسمها مربعات.",
+            "اكتب اسم القانون وجنبه مثال واحد صغير محلول.",
+            "خلّي الورقة قدامك وأنت بتحل التدريبات."
+          ]
+        },
+        {
+          title: "إيدك تشتغل مش عينك بس",
+          tag: "تطبيق عملي",
+          desc: "الرياضيات والعلوم ما بيتحفظوش بالقراءة؛ لازم تمسك القلم وتحل بنفسك.",
+          steps: [
+            "اقرأ المثال المحلول وافهم الخطوات.",
+            "غطّي الحل وحاول تحله لوحدك بالقلم.",
+            "لو وقفت في خطوة، بص عليها بس وكمل الباقي لوحدك."
+          ]
+        },
+        {
+          title: "لون الرموز أو الخطوات",
+          tag: "وضوح بصري",
+          desc: "التمييز بين الإشارات (+ و -) أو بين خطوات الحل بيمنع الأخطاء السريعة.",
+          steps: [
+            "علّم بلون واضح على الإشارات أو الوحدات المهمة.",
+            "ارقم الخطوات (1، 2، 3) عشان تحفظ الترتيب.",
+            "راجع ترتيب الخطوات في دماغك قبل ما تحل."
+          ]
+        },
+        {
+          title: "علمها لغيرك بالخطوات",
+          tag: "إتقان كامل",
+          desc: "لو قدرت تشرح مسألة واحدة لصاحبك أو لنفسك بصوت عالي يبقى أنت حفظتها 100%.",
+          steps: [
+            "امسك القلم وحل المسألة وأنت بتقول (الخطوة الأولى بنعمل كذا...).",
+            "اشرح ليه عملت الخطوة دي بالذات.",
+            "ده بيثبت القاعدة في دماغك لفترة طويلة جداً."
+          ]
+        },
+        {
+          title: "قاعدة الـ 3 مسائل المتدرجة",
+          tag: "بناء الثقة",
+          desc: "ابدأ بالسهل جداً عشان مخك ياخد ثقة ويكمل بدون زهق.",
+          steps: [
+            "حل مسألة سهلة جداً (تطبيق مباشر).",
+            "حل مسألة متوسطة فيها فكرة واحدة.",
+            "حل مسألة صعبة شوية؛ كده أنت لمّيت الدرس كله."
+          ]
+        }
+      ]
+    };
+
+    let completedSet = new Set();
+
+    function detectCategory(text) {
+      const t = text.toLowerCase();
+      if (t.includes("تاريخ") || t.includes("جغرافيا") || t.includes("دراسات") || t.includes("تواريخ") || t.includes("حروب") || t.includes("ملوك")) {
+        return { key: "history", label: "التاريخ والجغرافيا والدراسات" };
+      }
+      if (t.includes("انجليزي") || t.includes("إنجليزي") || t.includes("english") || t.includes("كلمات") || t.includes("لغة") || t.includes("حروف")) {
+        return { key: "english", label: "اللغة الإنجليزية وحفظ الكلمات" };
+      }
+      if (t.includes("رياض") || t.includes("حساب") || t.includes("قانون") || t.includes("قوانين") || t.includes("مسألة") || t.includes("علوم") || t.includes("فيزياء") || t.includes("كيمياء")) {
+        return { key: "math", label: "الرياضيات والعلوم والقوانين" };
+      }
+      return { key: "general", label: "الحفظ السهل لأي درس" };
+    }
+
+    function updateDoneCounter() {
+      document.getElementById("doneCounter").textContent = `تم تجربة ${completedSet.size} من 5`;
+    }
+
+    function toggleDone(index, btn) {
+      if (completedSet.has(index)) {
+        completedSet.delete(index);
+        btn.classList.remove("completed");
+        btn.textContent = "جرّبت الطريقة دي ✓";
+      } else {
+        completedSet.add(index);
+        btn.classList.add("completed");
+        btn.textContent = "ممتاز! تم التجربة ✓";
+      }
+      updateDoneCounter();
+    }
+
+    function renderMethods(categoryKey, titleText) {
+      completedSet.clear();
+      updateDoneCounter();
+
+      const grid = document.getElementById("methodsGrid");
+      const title = document.getElementById("resultsTitle");
+      title.textContent = `5 طرق مقترحة لـ: ${titleText}`;
+
+      const list = methodBanks[categoryKey];
+      grid.innerHTML = "";
+
+      list.forEach((item, idx) => {
+        const card = document.createElement("article");
+        card.className = "method-card";
+
+        const stepsHtml = item.steps.map(s => `<li>${s}</li>`).join("");
+
+        card.innerHTML = `
+          <div class="method-top">
+            <div class="method-title-wrap">
+              <div class="method-num">${idx + 1}</div>
+              <div class="method-title">${item.title}</div>
+            </div>
+            <span class="method-tag">${item.tag}</span>
+          </div>
+          <p class="method-desc">${item.desc}</p>
+          <div class="method-steps">
+            <strong>طبّقها إزاي بنفسك؟</strong>
+            <ol>${stepsHtml}</ol>
+          </div>
+          <div class="card-actions">
+            <button class="btn-done" onclick="toggleDone(${idx}, this)">جرّبت الطريقة دي ✓</button>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    function generateMethods() {
+      const input = document.getElementById("userQuery").value.trim();
+      const { key, label } = detectCategory(input);
+      renderMethods(key, input ? `${label} ("${input}")` : label);
+    }
+
+    function useQuick(text) {
+      document.getElementById("userQuery").value = text;
+      generateMethods();
+    }
+
+    document.getElementById("userQuery").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        generateMethods();
+      }
+    });
+
+    // العرض الافتراضي عند فتح الصفحة
+    renderMethods("general", "الحفظ السهل لأي درس");
+  </script>
+</body>
+</html>
